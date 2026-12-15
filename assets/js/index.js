@@ -46,41 +46,61 @@ if (navRight && navbar) {
 // *------------------ List of classes ------------------------- *
 
 const courseList = [
+    
     {
         id: 1,
-        course: "CIS-1440",
-        description: "Front-End Web Technologies",
-        status: "In Progress"
-    },
-    {
-        id: 2,
-        course: "CIS-1200",
-        description: "Intro to Database Systems",
-        status: "In Progress"
-    },
-    {
-        id: 3,
-        course: "CIS-1050",
-        description: "Personal Comp Prod Tools",
-        status: "Completed"
-    },
-    {
-        id: 4,
         course: "ESL-2520",
         description: "Writing/Reading IV Acad IV",
         status: "Completed"
     },
     {
-        id: 5,
+        id: 2,
         course: "ESL-2510",
         description: "Write/Read for Acad Purp III",
+        status: "Completed"
+    },
+    {
+        id: 3,
+        course: "ESL-2410",
+        description: "Int Eng Gram & List Comm Skil",
         status: "In Progress"
     },
     {
-        id: 6,
-        course: "ESL-2410",
-        description: "Int Eng Gram & List Comm Skil",
+        id: 4,
+        course: "CIS-1440",
+        description: "Front-End Web Technologies",
         status: "Completed"
+    },
+    {
+        id: 5,
+        course: "CIS-1200",
+        description: "Intro to Database Systems",
+        status: "Completed"
+    },
+    {
+        id: 6,
+        course: "CIS-1050",
+        description: "Personal Comp Prod Tools",
+        status: "Completed"
+    },
+    {
+        id: 7,
+        course: "CIS-1512",
+        description: "Software Engineering",
+        status: "Upcoming"
+    },
+    {
+        id: 8,
+        course: "CIS-2131",
+        description: "Python Programming",
+        status: "Upcoming"
+    }
+    ,
+    {
+        id: 9,
+        course: "ESL-2420",
+        description: "Adv Eng Gram & List Comm",
+        status: "Upcoming"
     }
 ];
 
@@ -89,13 +109,15 @@ const classesContainer = document.getElementById("classes-container");
 console.log("Classes container:", classesContainer);
 
 if (classesContainer) {
-    classesContainer.innerHTML = courseList.map(item => {
+    classesContainer.innerHTML = [...courseList].reverse().map(item => {
         return `
             <tr>
                 <td>${item.course}</td>
                 <td>${item.description}</td>
                 <td>
-                    <span class="status ${item.status.toLowerCase().replaceAll(" ", "-")}"> ${item.status} </span>
+                    <span class="status ${item.status.toLowerCase().replaceAll(" ", "-")}">
+                        ${item.status}
+                    </span>
                 </td>
             </tr>
         `;
